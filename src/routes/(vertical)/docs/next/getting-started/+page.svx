@@ -264,6 +264,12 @@ serwist.addEventListeners();
   </Tab>
 </Tabs>
 
+#### Verify the offline fallback
+
+Open your production build online in a fresh Chrome profile or [a separate virtual browser](https://cloudbrowser.tv/virtual-browser). Wait until the service worker controls the page. Then switch the browser offline and navigate directly to a page within the worker's scope that you have not visited in this profile. Check the page content for your offline message.
+
+Reloading a previously visited page may return its cached content. The matcher in the example applies to document requests, so check client-side data requests separately if they also need an offline experience.
+
 ### Step 5: Add a web application manifest
 
 Update app/manifest.json (App Router) or public/manifest.json (Pages Router) with the following content:
